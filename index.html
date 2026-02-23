@@ -30,21 +30,43 @@
       padding: 8px 6px;
     }
 
+    /* 헤더 */
     .header { text-align: center; margin-bottom: 6px; }
     .header h2 { font-size: 1rem; font-weight: 700; letter-spacing: -0.5px; }
     .header p { font-size: 0.7rem; color: var(--subtext); margin-top: 1px; }
 
+    /* 검색창 */
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+    .search-bar input {
+      width: 100%;
+      max-width: 320px;
+      padding: 4px 10px 4px 28px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-family: 'Noto Sans KR', sans-serif;
+      background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat 9px center;
+      outline: none;
+      color: var(--text);
+      transition: border-color 0.15s;
+    }
+    .search-bar input:focus { border-color: var(--accent); }
+    .search-bar input::placeholder { color: #bbb; }
+
+    /* 필터 + 범례 */
     .top-bar {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 6px;
       flex-wrap: wrap;
     }
-
     .filters { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
-
     .filter-btn {
       padding: 2px 9px;
       border: 1.5px solid var(--border);
@@ -57,7 +79,6 @@
       font-weight: 500;
       transition: all 0.18s;
     }
-
     .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
     .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
     .filter-btn[data-type="교육"].active { background: var(--edu); border-color: var(--edu); }
@@ -68,6 +89,7 @@
     .legend-item { display: flex; align-items: center; gap: 3px; font-size: 0.65rem; color: var(--subtext); }
     .legend-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 
+    /* 캘린더 카드 */
     .calendar-card {
       max-width: 100%;
       background: var(--card);
@@ -76,72 +98,170 @@
       padding: 8px;
     }
 
-    /* FullCalendar 컴팩트 오버라이드 */
+    /* FullCalendar 오버라이드 */
     .fc .fc-toolbar { margin-bottom: 4px !important; }
-    .fc .fc-toolbar-title {
-      font-size: 0.85rem !important;
-      font-weight: 700;
-      font-family: 'Noto Sans KR', sans-serif;
-    }
+    .fc .fc-toolbar-title { font-size: 0.85rem !important; font-weight: 700; font-family: 'Noto Sans KR', sans-serif; }
     .fc .fc-button {
-      background: var(--accent) !important;
-      border-color: var(--accent) !important;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 0.65rem !important;
-      padding: 1px 6px !important;
-      border-radius: 5px !important;
-      box-shadow: none !important;
+      background: var(--accent) !important; border-color: var(--accent) !important;
+      font-family: 'Noto Sans KR', sans-serif; font-size: 0.65rem !important;
+      padding: 1px 6px !important; border-radius: 5px !important; box-shadow: none !important;
     }
     .fc .fc-button:hover { filter: brightness(90%); }
     .fc .fc-button:focus { box-shadow: none !important; }
-    .fc .fc-col-header-cell-cushion {
-      font-size: 0.65rem !important;
-      font-weight: 600;
-      color: var(--subtext);
-      padding: 2px 2px !important;
-    }
-    .fc .fc-daygrid-day-number {
-      font-size: 0.65rem !important;
-      padding: 1px 3px !important;
-    }
-    .fc .fc-daygrid-day-frame {
-      min-height: 44px !important;
-    }
+    .fc .fc-col-header-cell-cushion { font-size: 0.65rem !important; font-weight: 600; color: var(--subtext); padding: 2px !important; }
+    .fc .fc-daygrid-day-number { font-size: 0.65rem !important; padding: 1px 3px !important; }
+    .fc .fc-daygrid-day-frame { min-height: 44px !important; }
     .fc-event {
-      border-radius: 2px !important;
-      border: none !important;
-      font-size: 0.58rem !important;
-      padding: 0px 2px !important;
-      cursor: pointer;
-      transition: filter 0.15s;
-      line-height: 1.4 !important;
+      border-radius: 2px !important; border: none !important;
+      font-size: 0.58rem !important; padding: 0px 2px !important;
+      cursor: pointer; transition: filter 0.15s; line-height: 1.4 !important;
     }
     .fc-event:hover { filter: brightness(72%); }
     .fc-daygrid-day.selected-day { background: #edf3fb !important; }
     .fc-day-today { background: #fef9ed !important; }
     .fc table { font-size: 0.65rem; }
 
-    /* 일정 테이블 */
-    .schedule-section { margin-top: 8px; }
-    .schedule-title { font-size: 0.78rem; font-weight: 600; margin-bottom: 6px; padding-left: 2px; }
-
-    #schedule-table {
-      width: 100%; border-collapse: collapse;
-      background: white; border-radius: 8px;
-      overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    /* 다가오는 일정 */
+    .upcoming-section {
+      margin-top: 8px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+      overflow: hidden;
     }
-    #schedule-table th {
-      background: #f0f4fb; padding: 6px 10px; text-align: left;
-      font-size: 0.68rem; font-weight: 600; color: var(--subtext);
+    .upcoming-header {
+      background: #f0f4fb;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .upcoming-list { padding: 4px 0; max-height: 110px; overflow-y: auto; }
+    .upcoming-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      font-size: 0.68rem;
+      border-bottom: 1px solid #f3f3f3;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .upcoming-item:last-child { border-bottom: none; }
+    .upcoming-item:hover { background: #f7f9fd; }
+    .upcoming-date {
+      min-width: 36px;
+      font-size: 0.62rem;
+      color: var(--subtext);
+      font-weight: 600;
+    }
+    .upcoming-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .upcoming-text { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .upcoming-empty { padding: 10px; text-align: center; font-size: 0.68rem; color: var(--subtext); }
+
+    /* 검색결과 */
+    .search-result-section {
+      margin-top: 8px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    .search-result-header {
+      background: #f0f4fb;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
       border-bottom: 1px solid var(--border);
     }
-    #schedule-table td { padding: 6px 10px; font-size: 0.72rem; border-bottom: 1px solid var(--border); }
-    #schedule-table tr:last-child td { border-bottom: none; }
-    #schedule-table tr:hover td { background: #f7f9fd; }
+    #search-result-table {
+      width: 100%; border-collapse: collapse;
+    }
+    #search-result-table td { padding: 5px 10px; font-size: 0.68rem; border-bottom: 1px solid var(--border); }
+    #search-result-table tr:last-child td { border-bottom: none; }
+    #search-result-table tr:hover td { background: #f7f9fd; }
 
-    .type-badge {
-      display: inline-block; padding: 1px 6px;
-      border-radius: 8px; font-size: 0.62rem; font-weight: 600; color: white;
+    /* ===== 모달 ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.15s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal {
+      background: white;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      overflow: hidden;
+      animation: slideUp 0.18s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-date {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--subtext);
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: background 0.1s;
+    }
+    .modal-close:hover { background: #f0f0f0; color: var(--text); }
+
+    .modal-body { padding: 10px 16px 14px; max-height: 60vh; overflow-y: auto; }
+    .modal-empty { text-align: center; color: var(--subtext); font-size: 0.8rem; padding: 16px 0; }
+
+    .modal-event-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid #f3f3f3;
+    }
+    .modal-event-item:last-child { border-bottom: none; }
+    .modal-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: white;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .modal-event-text {
+      font-size: 0.78rem;
+      color: var(--text);
+      line-height: 1.5;
     }
 
     .status-msg { text-align: center; padding: 30px; color: var(--subtext); font-size: 0.8rem; }
@@ -156,6 +276,12 @@
     <p>오늘도 행복하세요 🍀</p>
   </div>
 
+  <!-- 검색 -->
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="일정 검색..." />
+  </div>
+
+  <!-- 필터 + 범례 -->
   <div class="top-bar">
     <div class="filters">
       <button class="filter-btn active" data-type="전체">전체</button>
@@ -170,17 +296,33 @@
     </div>
   </div>
 
+  <!-- 캘린더 -->
   <div class="calendar-card">
     <div id="status-msg" class="status-msg loading-dots">데이터 불러오는 중</div>
     <div id="calendar" style="display:none"></div>
   </div>
 
-  <div class="schedule-section" id="schedule-section" style="display:none">
-    <div class="schedule-title" id="schedule-title"></div>
-    <table id="schedule-table">
-      <thead><tr><th>날짜</th><th>유형</th><th>내용</th></tr></thead>
-      <tbody></tbody>
-    </table>
+  <!-- 다가오는 일정 -->
+  <div class="upcoming-section" id="upcoming-section" style="display:none">
+    <div class="upcoming-header">📌 이번 달 남은 일정</div>
+    <div class="upcoming-list" id="upcoming-list"></div>
+  </div>
+
+  <!-- 검색 결과 -->
+  <div class="search-result-section" id="search-result-section" style="display:none">
+    <div class="search-result-header" id="search-result-header"></div>
+    <table id="search-result-table"><tbody></tbody></table>
+  </div>
+
+  <!-- 날짜 클릭 모달 -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-date" id="modal-date"></div>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
   </div>
 
   <script>
@@ -196,11 +338,9 @@
       const rows = json.table.rows;
       const categories = ['교육', '행사', '기타1', '기타2'];
       const events = [];
-
       for (let row of rows) {
         const cells = row.c;
         if (!cells || !cells[0] || cells[0].v === null) continue;
-
         const dateVal = cells[0].v;
         let isoDate = '';
         if (typeof dateVal === 'string' && dateVal.startsWith('Date(')) {
@@ -210,7 +350,6 @@
           const d = String(parseInt(parts[2])).padStart(2, '0');
           isoDate = `${y}-${m}-${d}`;
         } else continue;
-
         for (let j = 1; j <= 4; j++) {
           if (!cells[j] || cells[j].v === null) continue;
           const raw = String(cells[j].v).trim();
@@ -242,29 +381,112 @@
       }));
     }
 
-    function updateTable(events, dateStr) {
-      const section = document.getElementById('schedule-section');
-      const tbody = document.querySelector('#schedule-table tbody');
-      tbody.innerHTML = '';
-      if (events.length === 0) { section.style.display = 'none'; return; }
-      document.getElementById('schedule-title').textContent = dateStr + ' 일정';
-      events.forEach(e => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td>${e.start}</td>
-          <td><span class="type-badge" style="background:${typeColor(e.type||'')}">${e.type||'기타'}</span></td>
-          <td>${e.description||''}</td>`;
-        tbody.appendChild(row);
-      });
-      section.style.display = 'block';
-    }
-
     function highlightSelectedDate(dateStr) {
       if (lastSelectedDateCell) lastSelectedDateCell.classList.remove('selected-day');
       const cells = document.querySelectorAll(`.fc-daygrid-day[data-date="${dateStr}"]`);
       if (cells.length > 0) { cells[0].classList.add('selected-day'); lastSelectedDateCell = cells[0]; }
     }
 
+    // ===== 모달 =====
+    function openModal(dateStr, events) {
+      const overlay = document.getElementById('modal-overlay');
+      const body = document.getElementById('modal-body');
+
+      // 날짜 포맷 (2026-02-24 → 2026년 2월 24일)
+      const [y, m, d] = dateStr.split('-');
+      document.getElementById('modal-date').textContent = `${y}년 ${parseInt(m)}월 ${parseInt(d)}일`;
+
+      if (events.length === 0) {
+        body.innerHTML = '<div class="modal-empty">이 날은 등록된 일정이 없어요.</div>';
+      } else {
+        body.innerHTML = events.map(e => `
+          <div class="modal-event-item">
+            <span class="modal-badge" style="background:${typeColor(e.type||'')}">${e.type||'기타'}</span>
+            <span class="modal-event-text">${e.description||''}</span>
+          </div>
+        `).join('');
+      }
+      overlay.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-overlay').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ===== 다가오는 일정 =====
+    function renderUpcoming(events) {
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+
+      const upcoming = events
+        .filter(e => {
+          const d = new Date(e.start);
+          return d >= today && d <= lastDay;
+        })
+        .sort((a, b) => a.start.localeCompare(b.start))
+        .slice(0, 15);
+
+      const section = document.getElementById('upcoming-section');
+      const list = document.getElementById('upcoming-list');
+
+      if (upcoming.length === 0) {
+        list.innerHTML = '<div class="upcoming-empty">이번 달 남은 일정이 없어요 😊</div>';
+      } else {
+        list.innerHTML = upcoming.map(e => {
+          const [, mm, dd] = e.start.split('-');
+          return `
+            <div class="upcoming-item" onclick="openModal('${e.start}', allEvents.filter(ev => ev.start === '${e.start}'))">
+              <span class="upcoming-date">${parseInt(mm)}/${parseInt(dd)}</span>
+              <span class="upcoming-dot" style="background:${typeColor(e.type||'')}"></span>
+              <span class="upcoming-text">${e.description||''}</span>
+            </div>`;
+        }).join('');
+      }
+      section.style.display = 'block';
+    }
+
+    // ===== 검색 =====
+    let searchTimer = null;
+    document.getElementById('search-input').addEventListener('input', function() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => doSearch(this.value.trim()), 250);
+    });
+
+    function doSearch(query) {
+      const section = document.getElementById('search-result-section');
+      const tbody = document.querySelector('#search-result-table tbody');
+
+      if (!query) { section.style.display = 'none'; return; }
+
+      const results = allEvents.filter(e =>
+        (e.description||'').includes(query) || (e.type||'').includes(query)
+      ).sort((a, b) => a.start.localeCompare(b.start));
+
+      document.getElementById('search-result-header').textContent =
+        `🔍 "${query}" 검색 결과 (${results.length}건)`;
+
+      tbody.innerHTML = results.length === 0
+        ? `<tr><td colspan="3" style="text-align:center;color:#aaa;padding:12px">검색 결과가 없어요</td></tr>`
+        : results.map(e => {
+            const [y, m, d] = e.start.split('-');
+            return `<tr>
+              <td style="white-space:nowrap">${y}.${m}.${d}</td>
+              <td><span class="modal-badge" style="background:${typeColor(e.type||'')}">${e.type||'기타'}</span></td>
+              <td>${e.description||''}</td>
+            </tr>`;
+          }).join('');
+
+      section.style.display = 'block';
+    }
+
+    // ===== 필터 =====
     function setupFilters() {
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', function() {
@@ -274,11 +496,12 @@
           let filtered = type === '전체' ? allEvents
             : allEvents.filter(e => type === '기타' ? (e.type||'').startsWith('기타') : e.type === type);
           if (calendar) { calendar.removeAllEvents(); calendar.addEventSource(transformEvents(filtered)); }
-          document.getElementById('schedule-section').style.display = 'none';
+          renderUpcoming(filtered);
         });
       });
     }
 
+    // ===== 데이터 로드 =====
     fetch(GVIZ_URL)
       .then(res => { if (!res.ok) throw new Error(); return res.text(); })
       .then(text => {
@@ -293,12 +516,19 @@
           dayMaxEvents: 3,
           dateClick: function(info) {
             highlightSelectedDate(info.dateStr);
-            updateTable(allEvents.filter(e => e.start === info.dateStr), info.dateStr);
+            const matched = allEvents.filter(e => e.start === info.dateStr);
+            openModal(info.dateStr, matched);
+          },
+          eventClick: function(info) {
+            const dateStr = info.event.startStr;
+            const matched = allEvents.filter(e => e.start === dateStr);
+            openModal(dateStr, matched);
           },
           events: transformEvents(allEvents)
         });
         calendar.render();
         setupFilters();
+        renderUpcoming(allEvents);
       })
       .catch(() => {
         document.getElementById('status-msg').innerHTML =
